@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
-import { Sparkles, Sun, Moon } from "lucide-react";
+import { Sparkles, Sun, Moon, Eye, EyeOff } from "lucide-react";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useTheme } from "../context/ThemeContext.jsx";
 
@@ -11,6 +11,7 @@ export default function Register() {
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [err, setErr] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   if (user) return <Navigate to="/dashboard" replace />;
 
@@ -61,53 +62,72 @@ export default function Register() {
             Free forever. Takes 30 seconds.
           </p>
 
-          <form onSubmit={submit} className="mt-6 space-y-4">
-            <div>
-              <label className="label">Name</label>
-              <input
-                className="input"
-                value={form.name}
-                onChange={set("name")}
-                placeholder="Your name"
-                required
-                autoFocus
-              />
-            </div>
-            <div>
-              <label className="label">Email</label>
-              <input
-                className="input"
-                type="email"
-                value={form.email}
-                onChange={set("email")}
-                placeholder="you@example.com"
-                required
-              />
-            </div>
-            <div>
-              <label className="label">Password</label>
-              <input
-                className="input"
-                type="password"
-                value={form.password}
-                onChange={set("password")}
-                placeholder="At least 6 characters"
-                required
-              />
-            </div>
-            {err && (
-              <div className="text-sm text-rose-500 bg-rose-500/10 border border-rose-500/20 rounded-lg px-3 py-2">
-                {err}
-              </div>
-            )}
-            <button
-              type="submit"
-              className="btn-primary w-full py-3"
-              disabled={loading}
-            >
-              {loading ? "Creating account..." : "Create account"}
-            </button>
-          </form>
+          ```jsx
+<form onSubmit={submit} className="mt-6 space-y-4">
+  <div>
+    <label className="label">Name</label>
+    <input
+      className="input"
+      value={form.name}
+      onChange={set("name")}
+      placeholder="Your name"
+      required
+      autoFocus
+    />
+  </div>
+
+  <div>
+    <label className="label">Email</label>
+    <input
+      className="input"
+      type="email"
+      value={form.email}
+      onChange={set("email")}
+      placeholder="you@example.com"
+      required
+    />
+  </div>
+
+  <div>
+    <label className="label">Password</label>
+
+    <div className="relative">
+      <input
+        className="input pr-10"
+        type={showPassword ? "text" : "password"}
+        value={form.password}
+        onChange={set("password")}
+        placeholder="At least 6 characters"
+        required
+      />
+
+      <button
+        type="button"
+        onClick={() => setShowPassword(!showPassword)}
+        className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-brand-600"
+        aria-label={showPassword ? "Hide password" : "Show password"}
+      >
+        {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+      </button>
+    </div>
+  </div>
+
+  {err && (
+    <p className="text-sm text-red-500">
+      {err}
+    </p>
+  )}
+
+  <button
+    type="submit"
+    className="btn-primary w-full"
+    disabled={loading}
+  >
+    {loading ? "Creating account..." : "Create account"}
+  </button>
+</form>
+```
+
 
           <div className="text-center mt-5 text-sm text-soft">
             Already have an account?{" "}
