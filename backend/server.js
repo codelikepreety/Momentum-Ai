@@ -15,6 +15,11 @@ const allowedOrigins = (process.env.CLIENT_URL || "")
   .map((s) => s.trim())
   .filter(Boolean);
 
+// Vercel preview deployments of this project get a new URL on every deploy,
+// e.g. https://momentum-<hash>-techisfashion30-9818s-projects.vercel.app
+const vercelPreviewOrigin =
+  /^https:\/\/momentum-[a-z0-9-]+-techisfashion30-9818s-projects\.vercel\.app$/;
+
 const corsOptions = {
   origin(origin, cb) {
 
@@ -29,6 +34,9 @@ const corsOptions = {
 
     // Allow anything explicitly listed in CLIENT_URL
     if (allowedOrigins.includes(origin)) return cb(null, true);
+
+    // Allow this project's Vercel preview deployments
+    if (vercelPreviewOrigin.test(origin)) return cb(null, true);
 
     return cb(new Error(`Origin ${origin} not allowed by CORS`));
   },
